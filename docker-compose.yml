@@ -1,0 +1,42 @@
+services:
+  # Serviço 1: Banco NoSQL (MongoDB)
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb_server
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+    ports:
+      - "27017:27017"
+    networks:
+      - db_network
+    volumes:
+      - mongo_data:/data/db
+
+  # Serviço 2: Banco Relacional (MySQL)
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_server
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: app_db
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: app_password
+    ports:
+      - "3306:3306"
+    networks:
+      - db_network
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+# Definição da network personalizada
+networks:
+  db_network:
+    driver: bridge
+
+# Definição dos volumes para persistência de dados
+volumes:
+  mongo_data:
+  mysql_data:
